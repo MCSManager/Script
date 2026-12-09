@@ -3239,6 +3239,258 @@
         "ie": "utf-8",
         "oe": "utf-8"
       }
+    },
+    {
+      "title": "OpenRA 泰伯利亚黎明服务器",
+      "language": "zh_cn",
+      "description": "OpenRA《泰伯利亚黎明》专用服务器，使用 OpenRA 官方发布的 AppImage（release-20250330）在 Docker 中运行。",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/cnc_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "55MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Tiberian-Dawn-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "泰伯利亚黎明",
+      "remark": "在启动命令中可添加 Server.Password=... 设置密码，或改为 Server.AdvertiseOnline=False 不在公共服务器列表中显示。",
+      "tags": [
+        "Docker 版"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=cnc \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Tiberian-Dawn-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Tiberian-Dawn-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "OpenRA Tiberian Dawn Server",
+      "language": "en_us",
+      "description": "Dedicated server for OpenRA Tiberian Dawn, running the official OpenRA AppImage (release-20250330) in Docker.",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/cnc_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "55MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Tiberian-Dawn-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "Tiberian Dawn",
+      "remark": "Add Server.Password=... to the start command to set a password, or set Server.AdvertiseOnline=False to keep it off the public server list.",
+      "tags": [
+        "Docker version"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=cnc \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Tiberian-Dawn-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Tiberian-Dawn-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "OpenRA 红色警戒服务器",
+      "language": "zh_cn",
+      "description": "OpenRA《红色警戒》专用服务器，使用 OpenRA 官方发布的 AppImage（release-20250330）在 Docker 中运行。",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/ra_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "44MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Red-Alert-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "红色警戒",
+      "remark": "在启动命令中可添加 Server.Password=... 设置密码，或改为 Server.AdvertiseOnline=False 不在公共服务器列表中显示。",
+      "tags": [
+        "Docker 版"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=ra \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Red-Alert-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Red-Alert-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "OpenRA Red Alert Server",
+      "language": "en_us",
+      "description": "Dedicated server for OpenRA Red Alert, running the official OpenRA AppImage (release-20250330) in Docker.",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/ra_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "44MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Red-Alert-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "Red Alert",
+      "remark": "Add Server.Password=... to the start command to set a password, or set Server.AdvertiseOnline=False to keep it off the public server list.",
+      "tags": [
+        "Docker version"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=ra \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Red-Alert-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Red-Alert-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "OpenRA 沙丘 2000服务器",
+      "language": "zh_cn",
+      "description": "OpenRA《沙丘 2000》专用服务器，使用 OpenRA 官方发布的 AppImage（release-20250330）在 Docker 中运行。",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/d2k_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "48MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Dune-2000-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "沙丘 2000",
+      "remark": "在启动命令中可添加 Server.Password=... 设置密码，或改为 Server.AdvertiseOnline=False 不在公共服务器列表中显示。",
+      "tags": [
+        "Docker 版"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=d2k \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Dune-2000-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Dune-2000-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "OpenRA Dune 2000 Server",
+      "language": "en_us",
+      "description": "Dedicated server for OpenRA Dune 2000, running the official OpenRA AppImage (release-20250330) in Docker.",
+      "platform": "Linux",
+      "image": "https://raw.githubusercontent.com/OpenRA/OpenRA/release-20250330/packaging/artwork/d2k_512x512.png",
+      "gameType": "OpenRA",
+      "runtime": "Linux x86_64",
+      "hardware": "RAM 1G+",
+      "size": "48MB",
+      "targetLink": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Dune-2000-x86_64.AppImage",
+      "author": "zayfod",
+      "category": "Dune 2000",
+      "remark": "Add Server.Password=... to the start command to set a password, or set Server.AdvertiseOnline=False to keep it off the public server list.",
+      "tags": [
+        "Docker version"
+      ],
+      "setupInfo": {
+        "startCommand": "./squashfs-root/usr/lib/openra/OpenRA.Server Game.Mod=d2k \"Server.Name={mcsm_instance_name}\" Server.ListenPort={mcsm_port1} Server.AdvertiseOnline=True Engine.SupportDir=support",
+        "stopCommand": "^C",
+        "updateCommand": "sh -c \"chmod +x OpenRA-Dune-2000-x86_64.AppImage && rm -rf squashfs-root && ./OpenRA-Dune-2000-x86_64.AppImage --appimage-extract > /dev/null && mkdir -p support\"",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "universal",
+        "tag": [
+          "OpenRA"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "updateCommandImage": "mcr.microsoft.com/dotnet/runtime-deps:8.0",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [],
+          "extraVolumes": []
+        }
+      }
     }
   ]
 }
