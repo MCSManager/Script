@@ -3491,6 +3491,98 @@
           "extraVolumes": []
         }
       }
+    },
+    {
+      "title": "Minecraft 基岩版官方服务端 (BDS)",
+      "language": "zh_cn",
+      "description": "Mojang 官方 Minecraft 基岩版专用服务器（Bedrock Dedicated Server），使用 itzg/minecraft-bedrock-server Docker 镜像，每次启动自动更新到最新版本。安装即表示同意 Minecraft 最终用户许可协议（https://www.minecraft.net/eula）。",
+      "platform": "Linux",
+      "image": "https://s4.imlazy.ink:233/img/screenshots/2021-08-19_14.52.11.png",
+      "gameType": "Minecraft",
+      "category": "mc-bedrock",
+      "runtime": "Linux x86_64/ARM64",
+      "hardware": "RAM 1G+ (x86_64), 4G+ on ARM64 (runs under box64 emulation)",
+      "size": "",
+      "targetLink": "",
+      "author": "zayfod",
+      "remark": "默认关闭白名单（ALLOW_LIST=false），可在环境变量中设置 ALLOW_LIST_USERS 等。服务器会自动获取公网 IPv4；仅限局域网使用时，请在启动命令中将 <public_ipv4> 替换为服务器的局域网 IP。",
+      "tags": [
+        "Docker 版"
+      ],
+      "setupInfo": {
+        "startCommand": "env SERVER_PORT={mcsm_port1} SERVER_UDP_PORTS=<public_ipv4>:{mcsm_port1}:{mcsm_port1} /opt/demoter-entry.sh",
+        "stopCommand": "stop",
+        "updateCommand": "",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "minecraft/bedrock/bds",
+        "tag": [
+          "bedrock"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "itzg/minecraft-bedrock-server:latest",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp",
+            "{mcsm_port1}:{mcsm_port1}/udp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [
+            "EULA=TRUE",
+            "VERSION=LATEST",
+            "ALLOW_LIST=false"
+          ],
+          "extraVolumes": []
+        }
+      }
+    },
+    {
+      "title": "Minecraft Bedrock Dedicated Server (BDS)",
+      "language": "en_us",
+      "description": "Mojang's official Minecraft Bedrock Dedicated Server, using the itzg/minecraft-bedrock-server Docker image. It updates to the latest version on every start. Installing it means you accept the Minecraft EULA (https://www.minecraft.net/eula).",
+      "platform": "Linux",
+      "image": "https://s4.imlazy.ink:233/img/screenshots/2021-08-19_14.52.11.png",
+      "gameType": "Minecraft",
+      "category": "mc-bedrock",
+      "runtime": "Linux x86_64/ARM64",
+      "hardware": "RAM 1G+ (x86_64), 4G+ on ARM64 (runs under box64 emulation)",
+      "size": "",
+      "targetLink": "",
+      "author": "zayfod",
+      "remark": "The allow-list is off by default (ALLOW_LIST=false); use ALLOW_LIST_USERS and other environment variables to configure it. The server advertises its public IPv4 address; for LAN-only use, replace <public_ipv4> in the start command with the server's LAN IP.",
+      "tags": [
+        "Docker version"
+      ],
+      "setupInfo": {
+        "startCommand": "env SERVER_PORT={mcsm_port1} SERVER_UDP_PORTS=<public_ipv4>:{mcsm_port1}:{mcsm_port1} /opt/demoter-entry.sh",
+        "stopCommand": "stop",
+        "updateCommand": "",
+        "ie": "utf8",
+        "oe": "utf8",
+        "type": "minecraft/bedrock/bds",
+        "tag": [
+          "bedrock"
+        ],
+        "fileCode": "utf8",
+        "processType": "docker",
+        "docker": {
+          "image": "itzg/minecraft-bedrock-server:latest",
+          "ports": [
+            "{mcsm_port1}:{mcsm_port1}/tcp",
+            "{mcsm_port1}:{mcsm_port1}/udp"
+          ],
+          "changeWorkdir": true,
+          "workingDir": "/data",
+          "env": [
+            "EULA=TRUE",
+            "VERSION=LATEST",
+            "ALLOW_LIST=false"
+          ],
+          "extraVolumes": []
+        }
+      }
     }
   ]
 }
