@@ -3491,6 +3491,100 @@
           "extraVolumes": []
         }
       }
+    },
+    {
+      "title": "[a05777MC] 多版本起床战争服务端 (1.8.9–26.4.1+)",
+      "language": "zh_cn",
+      "platform": "Linux",
+      "gameType": "Minecraft",
+      "category": "最新版本",
+      "runtime": "Docker (免 Java)",
+      "hardware": "RAM 256MB+",
+      "size": "",
+      "remark": "免 Java 原生 Rust 服务端（非 Spigot/Paper，不支持 .jar 插件），支持 1.8.9–26.4.1+ 客户端同服；内置大厅、起床战争（18 张原创地图 / 36 个模式配置）、换肤、离线登录验证与预测反作弊 v2。可在环境变量设置 A05777MC_LANG=zh/en，配置与存档位于 /data。",
+      "description": "基于 Rust 编写的开源（AGPL-3.0）多版本 Minecraft（1.8.9–26.4.1+）起床战争服务端，免 Java、256MB 内存即可流畅运行，内置主城大厅、18 张原创地图（36 个模式配置）、离线登录验证、皮肤修复与预测反作弊 v2。注意：非传统 Java 核心，不支持加载 .jar 插件。",
+      "image": "https://mcsmanager.oss-cn-guangzhou.aliyuncs.com/package-images/minecraft.webp",
+      "targetLink": "",
+      "author": "a05777",
+      "tags": [
+        "Docker 版",
+        "免 Java",
+        "起床战争"
+      ],
+      "setupInfo": {
+        "startCommand": "",
+        "stopCommand": "stop",
+        "updateCommand": "",
+        "ie": "utf8",
+        "oe": "utf8",
+        "fileCode": "utf8",
+        "type": "minecraft/java",
+        "tag": [
+          "minecraft",
+          "rust",
+          "bedwars"
+        ],
+        "processType": "docker",
+        "docker": {
+          "image": "ghcr.io/a0571145/a05777mc:latest",
+          "ports": [
+            "{mcsm_port1}:25565/tcp"
+          ],
+          "extraVolumes": [],
+          "workingDir": "/data",
+          "changeWorkdir": true,
+          "env": [
+            "A05777MC_LANG=zh"
+          ]
+        }
+      }
+    },
+    {
+      "title": "[a05777MC] Multi-Version BedWars Server (1.8.9–26.4.1+)",
+      "language": "en_us",
+      "platform": "Linux",
+      "gameType": "Minecraft",
+      "category": "Latest Version",
+      "runtime": "Docker (No Java)",
+      "hardware": "RAM 256MB+",
+      "size": "",
+      "remark": "Native Rust server without Java (not Spigot/Paper; does not load .jar plugins), supporting 1.8.9–26.4.1+ clients together; includes lobby, BedWars (18 original maps / 36 mode configs), skins, offline auth, and predictive anti-cheat v2. Set A05777MC_LANG=en/zh in env vars; config and data live in /data.",
+      "description": "Open-source (AGPL-3.0) multi-version Minecraft (1.8.9–26.4.1+) BedWars server written in Rust with no Java required and low memory usage (256MB+ RAM). Built-in lobby, 18 original maps (36 mode configs), offline auth, skin restore, and predictive anti-cheat v2. Note: native Rust core, does not load traditional .jar plugins.",
+      "image": "https://mcsmanager.oss-cn-guangzhou.aliyuncs.com/package-images/minecraft.webp",
+      "targetLink": "",
+      "author": "a05777",
+      "tags": [
+        "Docker version",
+        "No Java",
+        "BedWars"
+      ],
+      "setupInfo": {
+        "startCommand": "",
+        "stopCommand": "stop",
+        "updateCommand": "",
+        "ie": "utf8",
+        "oe": "utf8",
+        "fileCode": "utf8",
+        "type": "minecraft/java",
+        "tag": [
+          "minecraft",
+          "rust",
+          "bedwars"
+        ],
+        "processType": "docker",
+        "docker": {
+          "image": "ghcr.io/a0571145/a05777mc:latest",
+          "ports": [
+            "{mcsm_port1}:25565/tcp"
+          ],
+          "extraVolumes": [],
+          "workingDir": "/data",
+          "changeWorkdir": true,
+          "env": [
+            "A05777MC_LANG=en"
+          ]
+        }
+      }
     }
   ]
 }
